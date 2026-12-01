@@ -1,0 +1,54 @@
+<div align="center">
+
+# 🚆 누리철도 HR 챗봇
+
+**사내 규정과 내 인사 정보를 한 번에 묻고 답하는 HR 챗봇**
+
+"다음 달에 아버지 돌아가시면 휴가 며칠이야? 제 남은 연차도요"
+→ *"부모 사망 시 경조휴가 5일이에요 (취업규칙 제26조·별표3). 남은 연차는 7일이에요."* + 근거 조문
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16_+_pgvector-4169E1?logo=postgresql&logoColor=white)
+![BGE-M3](https://img.shields.io/badge/Embedding-BGE--M3-FFD21E?logo=huggingface&logoColor=black)
+![Local LLM](https://img.shields.io/badge/LLM-Local_only-black)
+
+</div>
+
+---
+
+## 💬 무엇을 하나요
+
+- **규정 질문** — 취업규칙·복리후생 규정·관련 법령을 조문 단위로 찾아 근거와 함께 답해요
+- **내 정보 조회·계산** — 본인 사번의 연차 잔여, 경조금, 수당 등을 DB에서 조회하고 계산해요 (공식은 코드, 값은 DB)
+- **인사팀 모드** — 인사팀 계정은 업무용 질문·도구를 쓸 수 있어요
+- **안전장치** — 개인정보 마스킹, 범위 밖·민감 질문은 안내 문구로 응답, 근거가 없으면 지어내지 않고 거절
+- **LLM은 전부 로컬** — 사내 데이터가 외부 API로 나가지 않아요
+
+## 🔎 질문 처리 흐름
+
+```mermaid
+flowchart LR
+    Q["질문<br/>개인정보 마스킹"] --> C{"① 의도 분류<br/>규칙 + LLM"}
+    C -- "범위 밖·거절" --> E["안내 후 종료"]
+    C -- "규정 질문" --> S["② 하이브리드 검색<br/>BGE-M3 + BM25 → RRF"]
+    S --> R["③ Reranker<br/>조문 5~6개"]
+    C -- "조회·계산" --> D["DB 조회·계산<br/>본인 사번만"]
+    R --> A["④ LLM 답변<br/>+ 근거 조문"]
+    D --> A
+```
+
+> 한 줄 요약: **무엇을 할지 정하고 → 넓게 뽑고 → 정확히 고르고 → 모아서 답한다**
+
+## 📦 저장소
+
+| 저장소 | 내용 |
+| --- | --- |
+| [**backend**](https://github.com/Jaeyong-s-HR-Chatbot/backend) | FastAPI 서버 · 분류 → 검색 → 리랭크 → 답변 파이프라인 |
+| [**frontend**](https://github.com/Jaeyong-s-HR-Chatbot/frontend) | React 19 + Vite HR 포털 · 임직원/인사팀 화면 + 챗봇 패널 |
+| [**DB**](https://github.com/Jaeyong-s-HR-Chatbot/DB) | 가상 임직원 800명 데이터 · ERP 커넥터 · 규정·법령 조문 임베딩 (PostgreSQL + pgvector) |
+| [**RAG**](https://github.com/Jaeyong-s-HR-Chatbot/RAG) | 단계별 골든셋과 평가 스크립트 |
+| [**experiments**](https://github.com/Jaeyong-s-HR-Chatbot/experiments) | 예전 RAG 코드·실험 노트북 보관 |
+
+> ⚠️ 모든 인물·수치는 **가상 데이터**예요. 실제 인물·회사와 무관합니다.
