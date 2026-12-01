@@ -9,6 +9,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16_+_pgvector-4169E1?logo=postgresql&logoColor=white)
 ![BGE-M3](https://img.shields.io/badge/Embedding-BGE--M3-FFD21E?logo=huggingface&logoColor=black)
@@ -40,6 +41,20 @@ flowchart LR
 ```
 
 > 한 줄 요약: **무엇을 할지 정하고 → 넓게 뽑고 → 정확히 고르고 → 모아서 답한다**
+
+## 🛠 기술 스택
+
+| 영역 | 사용 기술 |
+| --- | --- |
+| **파이프라인** | LangGraph `StateGraph` (분류 → 검색 → 리랭크 → 답변 노드), LangChain (`ChatOpenAI`로 OpenAI 호환 서버 호출) |
+| **LLM** | Qwen3.5 — 로컬 Ollama / vLLM으로 서빙, 외부 API 없음 |
+| **검색** | Dense: `BAAI/bge-m3` · Sparse: BM25 + Kiwi(kiwipiepy) 형태소 분석 · RRF로 합침 |
+| **리랭크** | `BAAI/bge-reranker-v2-m3` (sentence-transformers CrossEncoder), 조 검색 → 항 단위 리랭크 |
+| **백엔드** | FastAPI · Uvicorn · Pydantic · PyJWT (역할은 토큰에서) · psycopg |
+| **프론트엔드** | React 19 · TypeScript · Vite |
+| **DB** | PostgreSQL 16 + pgvector · Docker Compose / pgserver · 스키마 `erp` → `hr`(커넥터 동기화) · `rag` · `pension` |
+| **데이터** | ALIO 코레일 규정 32건 + 법제처 Open API 법령 13건 → 조·항 단위 조각 · 가상 임직원 800명 |
+| **실험·평가** | Google Colab GPU · 단계별 골든셋 (검색 recall@k, 의도 분류, 답변) |
 
 ## 📦 저장소
 
