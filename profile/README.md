@@ -55,73 +55,17 @@ flowchart LR
 
 > 임직원·인사팀 흐름과 RAG 검색 단계별 상세는 [**RAG 저장소 README**](https://github.com/Jaeyong-s-HR-Chatbot/RAG#질문-처리-파이프라인)에 있어요.
 
-## 🧩 LangGraph 노드 구성
+## 🧩 LangGraph 구성
 
-backend의 실제 그래프(`app/graph/build.py`)를 `graph().get_graph().draw_mermaid()`로 뽑고 한글 설명만 붙였어요. 실선은 항상 가는 길, 점선은 조건에 따라 갈리는 길이에요.
+로그인 사번으로 정한 role에 따라 임직원·인사팀 의도분류기가 나뉘고, 각자 필요한 모듈로 이어져요. backend `app/graph/build.py` 기준이에요.
 
-```mermaid
-graph TD;
-	__start__([시작]):::first
-	guard("guard<br/>로그용 개인정보 가림")
-	classify("classify<br/>의도 분류")
-	lookup("lookup<br/>내 정보 조회")
-	admin_lookup("admin_lookup<br/>인사팀 집계")
-	answer_direct("answer_direct<br/>조회 결과로 답변")
-	verify_direct("verify_direct<br/>답변 확인")
-	retrieve("retrieve<br/>규정 검색·리랭크")
-	calc("calc<br/>계산")
-	generate("generate<br/>답변 생성")
-	verify("verify<br/>근거 확인")
-	search_done("search_done<br/>검색 답변 분기")
-	admin_fallback("admin_fallback<br/>인사팀 집계표 대체")
-	finish_sensitive("finish_sensitive<br/>민감 질문 상담 안내")
-	conf_answer("conf_answer<br/>기밀문서 답변")
-	refuse("refuse<br/>근거 없음 거절")
-	refuse_no_question("refuse_no_question<br/>질문 없음 안내")
-	out_of_scope("out_of_scope<br/>범위 밖 안내")
-	attach_docs("attach_docs<br/>서식·체크리스트 첨부")
-	mask_response("mask_response<br/>답변 개인정보 가림")
-	log("log<br/>대화 로그 저장")
-	__end__([끝]):::last
-	__start__ --> guard;
-	admin_fallback -.-> attach_docs;
-	admin_fallback -.-> refuse;
-	admin_lookup -.-> answer_direct;
-	admin_lookup -.-> retrieve;
-	answer_direct --> verify_direct;
-	attach_docs --> mask_response;
-	calc --> generate;
-	classify -.-> admin_lookup;
-	classify -.-> answer_direct;
-	classify -.-> conf_answer;
-	classify -.-> lookup;
-	classify -.-> out_of_scope;
-	classify -.-> refuse;
-	classify -.-> refuse_no_question;
-	classify -.-> retrieve;
-	conf_answer --> attach_docs;
-	finish_sensitive --> attach_docs;
-	generate -.-> search_done;
-	generate -.-> verify;
-	guard --> classify;
-	lookup -.-> admin_lookup;
-	lookup -.-> answer_direct;
-	lookup -.-> retrieve;
-	mask_response --> log;
-	out_of_scope --> attach_docs;
-	refuse --> attach_docs;
-	refuse_no_question --> attach_docs;
-	retrieve --> calc;
-	search_done -.-> admin_fallback;
-	search_done -.-> finish_sensitive;
-	verify --> search_done;
-	verify_direct -.-> attach_docs;
-	verify_direct -.-> refuse;
-	log --> __end__;
-	classDef default fill:#f2f0ff,line-height:1.2
-	classDef first fill-opacity:0
-	classDef last fill:#bfb6fc
-```
+<div align="center">
+<img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/langgraph.svg" alt="role별 LangGraph 모듈 흐름" width="680">
+</div>
+
+- **인사팀 집계**(`admin_lookup`)는 인사팀 분류기에서만 가요 (보라 선)
+- **attach_docs**는 검색을 거친 규정 답변에만 서식을 붙여요. `retrieve`가 state에 적어 둔 `forms`를 다시 꺼내 써요 (노랑 점선)
+- 노드 하나하나는 [backend `docs/pipeline_graph.md`](https://github.com/Jaeyong-s-HR-Chatbot/backend/blob/main/docs/pipeline_graph.md)에 있어요
 
 ## 🛠 기술 스택
 
