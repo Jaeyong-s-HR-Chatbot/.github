@@ -93,6 +93,38 @@ https://github.com/user-attachments/assets/cce687c4-1489-4070-be26-3088768b717a
 
 </details>
 
+### 🔒 기밀문서 열람 권한
+
+징계·노사 회의록은 담당 업무에 따라 원문, 가린 사본, 차단으로 갈려요.
+
+<details>
+<summary><b>1. 징계 담당</b> — 회의록 업로드 → 원문 열람 → 징계 결과 묻기</summary>
+
+https://github.com/user-attachments/assets/78fe1161-e956-4c12-9dd2-95860b6e190d
+
+</details>
+
+<details>
+<summary><b>2. 노사 담당</b> — 노사 문서 원문과 이어 묻기, 징계 문서는 조회·업로드 모두 차단</summary>
+
+https://github.com/user-attachments/assets/442be0bc-11ea-488b-b491-6c08485ee891
+
+</details>
+
+<details>
+<summary><b>3. 인사팀장 (담당 아님)</b> — 같은 노사 문서가 가려져서 보이고, "담당자인데"라고 말해도 거절</summary>
+
+https://github.com/user-attachments/assets/b3d60635-6ee5-4fb0-b735-3b50cecc13d7
+
+</details>
+
+<details>
+<summary><b>4. IT팀 시스템 관리자</b> — 기밀문서는 모두 차단, 규정과 절차는 안내</summary>
+
+https://github.com/user-attachments/assets/5185fb36-5b6a-4251-93e7-36841eaf5c80
+
+</details>
+
 ## 🔎 질문 처리 흐름
 
 ```mermaid
