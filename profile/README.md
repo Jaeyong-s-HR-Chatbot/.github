@@ -28,7 +28,7 @@
 
 <div align="center">
 
-[💬 무엇을 하나요](#-무엇을-하나요) · [🔎 처리 흐름](#-질문-처리-흐름) · [🛠 기술 스택](#-기술-스택) · [📦 저장소](#-저장소) · [👥 팀](#-팀)
+[💬 무엇을 하나요](#-무엇을-하나요) · [🎬 시연 영상](#-시연-영상) · [🔎 처리 흐름](#-질문-처리-흐름) · [🛠 기술 스택](#-기술-스택) · [📦 저장소](#-저장소) · [👥 팀](#-팀)
 
 </div>
 
@@ -39,6 +39,59 @@
 - **인사팀 모드** — 인사팀 계정은 업무용 질문·도구를 쓸 수 있어요
 - **안전장치** — 범위 밖 질문은 안내 문구로 응답, 근거가 없으면 지어내지 않고 거절
 - **LLM은 전부 로컬** — 사내 데이터가 외부 API로 나가지 않아요
+
+## 🎬 시연 영상
+
+상황이 다른 임직원 7명이 챗봇에 물어보는 장면이에요. 제목을 누르면 영상이 열리고, 답변을 기다리는 시간은 잘랐어요.
+
+<details open>
+<summary><b>1. 3급 · 올해 승진</b> — 징계와 승진 제한을 3턴으로 이어 묻기, 징계재심 청구서 보기</summary>
+
+https://github.com/user-attachments/assets/674456b0-ac8a-4619-aebf-1435e0e80e64
+
+</details>
+
+<details>
+<summary><b>2. 4급 · 3살 아들</b> — 직장어린이집·단시간근로, 전환 신청서 보기</summary>
+
+https://github.com/user-attachments/assets/6696e52f-f95c-4020-a16a-8c8fb157562b
+
+</details>
+
+<details>
+<summary><b>3. 4급 · 자녀 2명 · 부모 부양</b> — "둘째도 돼?" 이어 묻기, 남은 연차 조회</summary>
+
+https://github.com/user-attachments/assets/d44ef9c0-0e6a-4853-b7a5-d32abf649f5f
+
+</details>
+
+<details>
+<summary><b>4. 3급 · 교대근무 · 8월 둘째 출생</b> — 배우자 출산휴가·가족수당 조회, 가족수당 신고서 보기</summary>
+
+https://github.com/user-attachments/assets/1a2d2920-4d30-4615-812e-cf43bcb240b4
+
+</details>
+
+<details>
+<summary><b>5. 3급 · 육아휴직 중</b> — 남은 육아휴직·승진 제한, 휴직상황 신고서 보기</summary>
+
+https://github.com/user-attachments/assets/651b8187-a2b1-45c3-9360-f9e32103a175
+
+</details>
+
+<details>
+<summary><b>6. 1급 본부장 · 임금피크 1년차</b> — 가족수당·장기재직휴가·퇴직금 청구 서류</summary>
+
+https://github.com/user-attachments/assets/bc8b6b8c-1e42-4386-984d-7bf0436eb5df
+
+</details>
+
+<details>
+<summary><b>7. 3급 · 부산 장기 출장 중</b> — "서울이면?" 조건만 바꿔 묻기, 남은 연차 조회</summary>
+
+https://github.com/user-attachments/assets/cce687c4-1489-4070-be26-3088768b717a
+
+</details>
 
 ## 🔎 질문 처리 흐름
 
