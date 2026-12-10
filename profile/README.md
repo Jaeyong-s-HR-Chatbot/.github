@@ -157,23 +157,6 @@ flowchart TD
 
 ## 저장소
 
-직원이 **frontend**에서 물으면 **backend**가 **DB**와 로컬 LLM으로 답을 만들고, **RAG**는 그 성능을 재요.
-
-```mermaid
-flowchart LR
-    U["직원 · 인사팀"] --> F["frontend<br/>HR 포털"]
-    F --> B["backend<br/>챗봇 서버"]
-    B --> D[("DB<br/>인사 정보 · 규정")]
-    B --> L["로컬 LLM<br/>Qwen3.5"]
-    R["RAG<br/>골든셋 · 평가"] -. "성능 확인" .-> B
-    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
-    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
-    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
-    class L llm
-    class D db
-    class R done
-```
-
 | 저장소 | 이런 게 궁금할 때 |
 | --- | --- |
 | [**backend**](https://github.com/Jaeyong-s-HR-Chatbot/backend) | 챗봇이 질문을 처리하는 과정, 도구, 기밀문서, 퇴직연금, API |
