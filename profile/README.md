@@ -58,7 +58,7 @@
 | **현황 집계** · 표로 답변 | "연차 사용률 50% 안 되는 부서는?" |
 | **집계 + 규정** · 현황과 근거를 한 번에 | "그 부서들, 촉진 통보는 언제까지 해야 돼?" |
 | **대화 로그** · 근거를 못 찾은 질문을 모아 규정 보완 | 관리 화면에서 확인 |
-| **기밀문서** · 인사팀 안의 노사·징계 담당자만 올리고 원문 열람 | "지난 노사협의회에서 뭐가 합의됐어?" |
+| **기밀문서** · 인사팀 안의 노사·징계 담당자가 올리고 원문 열람 | "지난 노사협의회에서 뭐가 합의됐어?" |
 
 ## 시연 영상
 
@@ -110,22 +110,9 @@ AWS EC2 GPU 서버 한 대에서 화면, 챗봇 서버, AI 모델, DB를 모두 
 
 노사·징계 회의록을 올리면 **NER이 개인정보를 가리고, NLI가 회의 발언 중 기밀을 찾아내요.**
 
-```mermaid
-flowchart TD
-    U["회의록 · 녹취록<br/>PDF 업로드"] --> S["조각내기<br/>항목별 · 발언별"]
-    S --> N["① NER + 규칙<br/>개인정보 가리기<br/>KLUE-RoBERTa"]
-    N --> I["② NLI<br/>기밀 발언 찾기<br/>mDeBERTa"]
-    I -- "기밀 발언" --> H["보안등급 올리기<br/>검토 필요 표시"]
-    I -- "일반 내용" --> M[("가린 사본")]
-    H --> M
-    S -- "그대로" --> O[("원문")]
-    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
-    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
-    classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
-    class N,I llm
-    class O,M db
-    class H stop
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/conf-upload.svg" alt="기밀문서 업로드 파이프라인: PDF를 조각내고 NER과 규칙으로 개인정보를 가린 뒤 NLI로 기밀 발언을 찾아 가린 사본으로 저장하고, 원문은 따로 저장하는 흐름" width="720">
+</p>
 
 **원문은 담당자처럼 권한이 있는 사람만 보고, 나머지 직원에게는 가린 사본으로만 답해요.** 기밀 발언은 가린 사본에서도 검색되지 않아요. 자세한 기준은 [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서)에 있어요.
 
