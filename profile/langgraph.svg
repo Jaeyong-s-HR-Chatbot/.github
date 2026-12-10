@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="770" viewBox="0 0 680 770" role="img">
 <title>role별 LangGraph 모듈 흐름</title>
-<desc>로그인 사번으로 role을 정하고 임직원·인사팀 분류기로 나뉜 뒤 모듈을 거쳐 마스킹·로그로 끝나는 그래프. 규정 답변만 attach_docs를 거치고, attach_docs는 retrieve가 state에 둔 forms를 다시 씀</desc>
+<desc>로그인 사번으로 role을 정하고 임직원·인사팀 분류기로 나뉜 뒤 모듈을 거쳐 로그로 끝나는 그래프. 규정 답변만 attach_docs를 거치고, attach_docs는 retrieve가 state에 둔 forms를 다시 씀</desc>
 <style>
 text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;dominant-baseline:central}
 .th{font-size:14px;font-weight:500}.ts{font-size:12px}
@@ -71,7 +71,7 @@ rect,polygon{stroke-width:0.8}
 <line class="a" x1="420" y1="490" x2="420" y2="618"/>
 <text class="ts lbl" x="428" y="554">조회만 답·근거 없음</text>
 
-<g class="gray"><rect x="200" y="620" width="280" height="50" rx="8"/><text class="th" x="340" y="637" text-anchor="middle">마스킹·로그</text><text class="ts" x="340" y="656" text-anchor="middle">mask_response → log</text></g>
+<g class="gray"><rect x="200" y="620" width="280" height="50" rx="8"/><text class="th" x="340" y="637" text-anchor="middle">로그</text><text class="ts" x="340" y="656" text-anchor="middle">log</text></g>
 <line class="a" x1="225" y1="580" x2="225" y2="618"/>
 <path class="a" d="M60 390 L60 645 L198 645"/>
 <path class="a" d="M578 390 L578 645 L482 645"/>

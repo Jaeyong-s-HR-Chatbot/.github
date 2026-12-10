@@ -1,31 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="누리철도 HR 챗봇">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1e1b4b"/>
-      <stop offset="1" stop-color="#4338ca"/>
+      <stop offset="0" stop-color="#22304a"/>
+      <stop offset="1" stop-color="#2f4468"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
   <!-- rails -->
-  <g stroke="#a5b4fc" stroke-opacity=".35" stroke-width="3">
+  <g stroke="#9fb4d6" stroke-opacity=".35" stroke-width="3">
     <line x1="0" y1="212" x2="1200" y2="212"/>
     <line x1="0" y1="228" x2="1200" y2="228"/>
   </g>
-  <g stroke="#a5b4fc" stroke-opacity=".25" stroke-width="3">
+  <g stroke="#9fb4d6" stroke-opacity=".25" stroke-width="3">
     <path d="M40 206v28M120 206v28M200 206v28M280 206v28M360 206v28M440 206v28M520 206v28M600 206v28M680 206v28M760 206v28M840 206v28M920 206v28M1000 206v28M1080 206v28M1160 206v28"/>
   </g>
-  <!-- train -->
-  <g transform="translate(930 128)">
-    <rect x="0" y="0" width="190" height="70" rx="14" fill="#eef2ff"/>
-    <rect x="14" y="12" width="40" height="26" rx="5" fill="#4338ca"/>
-    <rect x="62" y="12" width="40" height="26" rx="5" fill="#4338ca"/>
-    <rect x="110" y="12" width="40" height="26" rx="5" fill="#4338ca"/>
-    <rect x="0" y="48" width="190" height="8" fill="#818cf8"/>
-    <circle cx="44" cy="76" r="9" fill="#312e81"/>
-    <circle cx="146" cy="76" r="9" fill="#312e81"/>
-    <path d="M190 18q16 6 16 24v14h-16z" fill="#c7d2fe"/>
-  </g>
+  <svg x="970" y="50" width="160" height="160" viewBox="0 0 64 64"><clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#c)"><rect width="64" height="64" fill="#ffc93d"/><path d="M32 11v6" stroke="#22304a" stroke-width="2.4"/><circle cx="32" cy="9.5" r="4" fill="#2fbf71"/><path d="M24 14h16a12 12 0 0 1 12 12v12a12 12 0 0 1-12 12H31l-9.2 7.4c-1 .8-2.3.1-2.3-1.1V49.100A12 12 0 0 1 12 38V26a12 12 0 0 1 12-12z" fill="#22304a"/><rect x="17.500" y="19.500" width="29" height="15" rx="6" fill="#bfe8fb"/><circle cx="22.500" cy="42" r="3" fill="#ffc93d"/><circle cx="41.500" cy="42" r="3" fill="#ffc93d"/><path d="M28.500 41.500q3.500 3 7 0" fill="none" stroke="#ffc93d" stroke-width="2" stroke-linecap="round"/></g></svg>
   <text x="70" y="108" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="58" font-weight="800" fill="#ffffff">누리철도 HR 챗봇</text>
-  <text x="72" y="154" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="26" fill="#c7d2fe">사내 규정과 내 인사 정보를 한 번에 묻고 답하다</text>
-  <text x="72" y="196" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="20" fill="#a5b4fc">규정 RAG · 인사 DB 조회 · 로컬 LLM  |  NLP 6기 종합프로젝트</text>
+  <text x="72" y="154" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="26" fill="#dbe6f7">사내 규정과 내 인사 정보를 한 번에 묻고 답하다</text>
+  <text x="72" y="196" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="20" fill="#9fb4d6">규정 RAG · 인사 DB 조회 · 로컬 LLM  |  NLP 6기 종합프로젝트</text>
 </svg>

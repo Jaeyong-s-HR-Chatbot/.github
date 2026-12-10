@@ -1,50 +1,38 @@
-<div align="center">
-
 <img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/banner.svg" alt="누리철도 HR 챗봇" width="100%">
 
-</div>
-
 <div align="center">
-
-# 🚆 누리철도 HR 챗봇
 
 **사내 규정과 내 인사 정보를 한 번에 묻고 답하는 HR 챗봇**
 
-"다음 달에 아버지 돌아가시면 휴가 며칠이야? 제 남은 연차도요"
-
-→ *"부모 사망 시 경조휴가 5일이에요 (취업규칙 제26조·별표3). 남은 연차는 7일이에요."* + 근거 조문
-
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
-![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16_+_pgvector-4169E1?logo=postgresql&logoColor=white)
-![BGE-M3](https://img.shields.io/badge/Embedding-BGE--M3-FFD21E?logo=huggingface&logoColor=black)
-![Local LLM](https://img.shields.io/badge/LLM-Local_only-black)
+[주요 기능](#주요-기능) · [시연 영상](#시연-영상) · [동작 방식](#동작-방식) · [기술 스택](#기술-스택) · [저장소](#저장소) · [팀](#팀)
 
 </div>
 
----
+규정집을 뒤지고, ERP에 로그인하고, 인사팀에 전화하던 일을 질문 한 번으로 줄였어요.
 
-<div align="center">
+> **질문** 다음 달에 아버지 돌아가시면 휴가 며칠이야? 제 남은 연차도요
+>
+> **답변 예시** 부모 사망 시 경조휴가는 **5일**이에요 (취업규칙 제26조·별표3). 남은 연차는 **7일**이에요.
 
-[💬 무엇을 하나요](#-무엇을-하나요) · [🎬 시연 영상](#-시연-영상) · [🔎 처리 흐름](#-질문-처리-흐름) · [🛠 기술 스택](#-기술-스택) · [📦 저장소](#-저장소) · [👥 팀](#-팀)
+휴가 일수는 규정에서, 남은 연차는 로그인한 사람의 인사 DB에서 가져와요. LLM은 직접 운영하는 서버에서만 돌아서 질문과 인사 정보가 외부 AI 서비스로 나가지 않아요.
 
-</div>
+## 주요 기능
 
-## 💬 무엇을 하나요
+| | 기능 | 설명 |
+| :---: | --- | --- |
+| 📖 | **규정 질문** | 사내 규정과 법령을 조문 단위로 찾아 근거와 함께 답해요. 근거가 부족하면 지어내지 않고 거절해요 |
+| 🙋 | **내 정보 조회** | 연차, 급여, 가족수당, 신청 현황 등을 답해요. 로그인한 본인 것만 볼 수 있어요 |
+| 💬 | **이어 묻기** | "둘째도 돼?", "서울이면?"처럼 짧게 물어도 앞 대화를 이어서 이해해요 |
+| 📝 | **서식 안내** | 답변에 나온 조문과 연결된 신청서, 제출 서류와 기한을 함께 보여 줘요 |
+| 📊 | **인사팀 집계** | "연차 사용률 50% 안 되는 부서는?" 같은 현황 질문에 표로 답해요 |
+| 🔒 | **기밀문서** | 징계·노사 회의록을 담당 업무에 따라 원문, 가린 사본, 차단으로 나눠요 |
+| 💰 | **퇴직연금 상품 검색** | 금융위원회에 공시된 실제 펀드를 조건에 맞게 찾아 줘요. 추천은 하지 않아요 |
 
-- **규정 질문** — 취업규칙·복리후생 규정·관련 법령을 조문 단위로 찾아 근거와 함께 답해요
-- **내 정보 조회·계산** — 본인 사번의 연차 잔여, 경조금, 수당 등을 DB에서 조회하고 계산해요 (공식은 코드, 값은 DB)
-- **인사팀 모드** — 인사팀 계정은 업무용 질문·도구를 쓸 수 있어요
-- **안전장치** — 범위 밖 질문은 안내 문구로 응답, 근거가 없으면 지어내지 않고 거절
-- **LLM은 전부 로컬** — 사내 데이터가 외부 API로 나가지 않아요
-
-## 🎬 시연 영상
+## 시연 영상
 
 상황이 다른 임직원 7명이 챗봇에 물어보는 장면이에요. 제목을 누르면 영상이 열리고, 답변을 기다리는 시간은 잘랐어요.
 
-<details open>
+<details>
 <summary><b>1. 3급 · 올해 승진</b> — 징계와 승진 제한을 3턴으로 이어 묻기, 징계재심 청구서 보기</summary>
 
 https://github.com/user-attachments/assets/674456b0-ac8a-4619-aebf-1435e0e80e64
@@ -93,7 +81,7 @@ https://github.com/user-attachments/assets/cce687c4-1489-4070-be26-3088768b717a
 
 </details>
 
-### 🔒 기밀문서 열람 권한
+### 기밀문서 열람 권한
 
 징계·노사 회의록은 담당 업무에 따라 원문, 가린 사본, 차단으로 갈려요.
 
@@ -125,59 +113,69 @@ https://github.com/user-attachments/assets/5185fb36-5b6a-4251-93e7-36841eaf5c80
 
 </details>
 
-## 🔎 질문 처리 흐름
+## 동작 방식
 
 ```mermaid
 flowchart LR
-    Q["질문"] --> C{"① 의도 분류<br/>임직원: 규칙 + LLM 보조<br/>인사팀: LLM"}
-    C -- "범위 밖·거절" --> E["안내 후 종료"]
-    C -- "규정 질문" --> S["② RAG 검색<br/>조 검색 → 항 리랭크"]
-    C -- "조회·집계" --> D["DB 조회·집계<br/>본인 사번 / 정해진 SQL"]
-    D -.->|"both"| S
-    S --> A["③ LLM 답변<br/>+ 근거 조문"]
+    Q["질문"] --> C{"① 의도 분류"}
+    C -- "규정" --> S["② 규정 검색<br/>조 검색 → 항 리랭크"]
+    C -- "내 정보·집계" --> D["② DB 조회<br/>정해진 SQL"]
+    C -- "기밀문서" --> P["② 권한 확인<br/>→ 문서 검색"]
+    C -- "범위 밖·남의 정보" --> X["안내·거절"]
+    D -. "규정도 필요하면" .-> S
+    S --> A["③ 로컬 LLM 답변"]
     D --> A
-    A --> V{"④ 근거 확인<br/>부족하면 거절"}
+    P --> A
+    A --> V["④ 근거 확인<br/>부족하면 거절"]
 ```
 
-> 임직원·인사팀 흐름과 RAG 검색 단계별 상세는 [**RAG 저장소 README**](https://github.com/Jaeyong-s-HR-Chatbot/RAG#질문-처리-파이프라인)에 있어요.
+- **사번과 역할은 로그인 토큰에서만** 가져와요. "나 인사팀이야"라고 말해도 권한이 바뀌지 않아요.
+- **SQL은 LLM이 쓰지 않아요.** 미리 정해 둔 조회 중에서 고르기만 해요.
+- **조로 찾고 항으로 다시 골라요.** 넓게 찾은 조문을 항·별표로 펼쳐 점수를 매기고, 상위 5개에 준용·예외로 연결된 조문 1개를 더해요.
 
-## 🧩 LangGraph 구성
+| 검색 평가 | 결과 |
+| --- | ---: |
+| 정답 조각이 상위 5개 안에 든 비율 (recall@5, 230문항) | **0.776** |
+| 조문 두 개가 필요한 질문에서 둘 다 찾은 비율 (연결 조문 추가 전 0.731) | **0.838** |
 
-로그인 사번으로 정한 role에 따라 임직원·인사팀 의도분류기가 나뉘고, 각자 필요한 모듈로 이어져요. backend `app/graph/build.py` 기준이에요.
+<details>
+<summary><b>역할별 LangGraph 구성 보기</b></summary>
+
+<br>
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/langgraph.svg" alt="role별 LangGraph 모듈 흐름" width="680">
+<img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/langgraph.svg" alt="역할별 LangGraph 모듈 흐름" width="680">
 </div>
 
-- **인사팀 집계**(`admin_lookup`)는 인사팀 분류기에서만 가요 (보라 선)
-- **attach_docs**는 검색을 거친 규정 답변에만 서식을 붙여요. `retrieve`가 state에 적어 둔 `forms`를 다시 꺼내 써요 (노랑 점선)
-- 노드 하나하나는 [backend `docs/pipeline_graph.md`](https://github.com/Jaeyong-s-HR-Chatbot/backend/blob/main/docs/pipeline_graph.md)에 있어요
+</details>
 
-## 🛠 기술 스택
+더 자세한 내용은 [파이프라인 노드 설명](https://github.com/Jaeyong-s-HR-Chatbot/backend/blob/main/docs/pipeline_graph.md)과 [검색 단계별 설명](https://github.com/Jaeyong-s-HR-Chatbot/RAG#readme)에 있어요.
+
+## 기술 스택
 
 | 영역 | 사용 기술 |
 | --- | --- |
-| **파이프라인** | LangGraph `StateGraph` (분류 → 검색 → 리랭크 → 답변 노드), LangChain (`ChatOpenAI`로 OpenAI 호환 서버 호출) |
-| **LLM** | Qwen3.5 — 로컬 Ollama / vLLM으로 서빙, 외부 API 없음 |
-| **검색** | Dense: `BAAI/bge-m3` · Sparse: BM25 + Kiwi(kiwipiepy) 형태소 분석 · RRF로 합침 |
-| **리랭크** | `BAAI/bge-reranker-v2-m3` (sentence-transformers CrossEncoder), 조 검색 → 항 단위 리랭크 |
-| **백엔드** | FastAPI · Uvicorn · Pydantic · PyJWT (역할은 토큰에서) · psycopg |
+| **LLM** | Qwen3.5 (Ollama / vLLM) |
+| **파이프라인** | LangGraph · LangChain |
+| **검색** | BGE-M3 + BM25(Kiwi 형태소 분석) → RRF → bge-reranker-v2-m3 |
+| **백엔드** | Python · FastAPI |
 | **프론트엔드** | React 19 · TypeScript · Vite |
-| **DB** | PostgreSQL 16 + pgvector · Docker Compose / pgserver · 스키마 `erp` → `hr`(커넥터 동기화) · `rag` · `pension` |
-| **데이터** | ALIO 코레일 규정 32건 + 법제처 Open API 법령 13건 → 조·항 단위 조각 · 가상 임직원 800명 |
-| **실험·평가** | Google Colab GPU · 단계별 골든셋 (검색 recall@k, 의도 분류, 답변) |
+| **DB** | PostgreSQL 16 + pgvector |
+| **데이터** | 코레일 공개 규정 32건(ALIO) · 법령 13건(법제처) · 가상 임직원 800명 |
 
-## 📦 저장소
+## 저장소
 
 | 저장소 | 내용 |
 | --- | --- |
-| [**backend**](https://github.com/Jaeyong-s-HR-Chatbot/backend) | FastAPI 서버 · 분류 → 검색 → 리랭크 → 답변 파이프라인 |
-| [**frontend**](https://github.com/Jaeyong-s-HR-Chatbot/frontend) | React 19 + Vite HR 포털 · 임직원/인사팀 화면 + 챗봇 패널 |
-| [**DB**](https://github.com/Jaeyong-s-HR-Chatbot/DB) | 가상 임직원 800명 데이터 · ERP 커넥터 · 규정·법령 조문 임베딩 (PostgreSQL + pgvector) |
-| [**RAG**](https://github.com/Jaeyong-s-HR-Chatbot/RAG) | 단계별 골든셋과 평가 스크립트 |
-| [**experiments**](https://github.com/Jaeyong-s-HR-Chatbot/experiments) | 예전 RAG 코드·실험 노트북 보관 |
+| [**backend**](https://github.com/Jaeyong-s-HR-Chatbot/backend) | 챗봇 서버. 의도 분류부터 검색, 답변까지 |
+| [**frontend**](https://github.com/Jaeyong-s-HR-Chatbot/frontend) | HR 포털 화면과 챗봇 패널 |
+| [**DB**](https://github.com/Jaeyong-s-HR-Chatbot/DB) | 가상 임직원 데이터와 규정·법령 조문 |
+| [**RAG**](https://github.com/Jaeyong-s-HR-Chatbot/RAG) | 골든셋과 평가 스크립트 |
+| [**experiments**](https://github.com/Jaeyong-s-HR-Chatbot/experiments) | 예전 실험 보관 |
 
-## 👥 팀
+직접 실행해 보려면 backend의 [RUN_LOCAL.md](https://github.com/Jaeyong-s-HR-Chatbot/backend/blob/main/RUN_LOCAL.md)를 보세요.
+
+## 팀
 
 <table>
   <tr>
@@ -188,4 +186,6 @@ flowchart LR
   </tr>
 </table>
 
-> ⚠️ 모든 인물·수치는 **가상 데이터**예요. 실제 인물·회사와 무관합니다.
+---
+
+<sub>NLP 6기 종합프로젝트 · 누리철도는 가상 회사이고 임직원 정보도 모두 가상이에요. 사내 규정은 코레일 공개 규정을 바탕으로 했고, 법령과 퇴직연금 펀드 정보는 공개 자료예요.</sub>
