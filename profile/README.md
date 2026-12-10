@@ -138,11 +138,6 @@ flowchart TD
     class H stop
 ```
 
-| 모델 | 찾는 것 | 찾으면 |
-| --- | --- | --- |
-| **NER + 규칙** | 이름, 사번, 생년월일, 건강·노조 활동 | 가린 사본에서 가려요 |
-| **NLI** | "회사가 받아들일 수 있는 인상률은 3%예요" 같은 기밀 발언 | 가린 사본을 보는 직원의 검색에서 빼요 |
-
 원문은 담당자처럼 권한이 있는 사람만 봐요. 자세한 기준은 [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서)에 있어요.
 
 ### 이렇게 배포했어요
@@ -163,17 +158,9 @@ flowchart LR
     class D db
 ```
 
-### 풀어야 했던 문제
+### 평가 결과
 
-| 풀어야 했던 문제 | 이렇게 풀었어요 | 자세히 |
-| --- | --- | --- |
-| **질문마다 봐야 할 곳이 달라요** | 의도를 먼저 나눠 규정 검색, DB 조회, 기밀문서로 보내요 | [질문 처리](https://github.com/Jaeyong-s-HR-Chatbot/backend#질문-처리-흐름) |
-| **규정은 길고 서로 얽혀 있어요** | 조 단위로 찾아 항 단위로 다시 고르고, 연결된 조문도 함께 가져와요 | [규정 검색](https://github.com/Jaeyong-s-HR-Chatbot/RAG#rag-검색) |
-| **LLM은 숫자를 지어낼 수 있어요** | 정해진 도구 63개가 DB에서 값을 가져오고, LLM에는 근거만 넘겨요 | [도구](https://github.com/Jaeyong-s-HR-Chatbot/backend#도구) · [프롬프트](https://github.com/Jaeyong-s-HR-Chatbot/backend#llm에-넘기는-프롬프트) |
-| **기밀문서는 사람마다 볼 수 있는 내용이 달라요** | 권한을 먼저 확인하고, 볼 수 없는 내용은 LLM에 넘기지 않아요 | [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서) |
-| **회사마다 DB 모양이 달라요** | 연결표만 바꾸면 다른 회사 DB도 같은 형식으로 읽어요 | [인사 데이터](https://github.com/Jaeyong-s-HR-Chatbot/DB#인사-데이터) |
-
-**평가 결과:** 실제 챗봇 답변 60개에서 근거에 충실한 정도(Faithfulness)가 **0.95**였어요. 측정 방법과 다른 점수는 [평가 결과](https://github.com/Jaeyong-s-HR-Chatbot/RAG#평가-결과)에 있어요.
+실제 챗봇 답변 60개에서 근거에 충실한 정도(Faithfulness)가 **0.95**였어요. 측정 방법과 다른 점수는 [평가 결과](https://github.com/Jaeyong-s-HR-Chatbot/RAG#평가-결과)에 있어요.
 
 ## 저장소
 
