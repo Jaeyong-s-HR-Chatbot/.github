@@ -140,27 +140,10 @@ flowchart TD
 
 원문은 담당자처럼 권한이 있는 사람만 봐요. 자세한 기준은 [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서)에 있어요.
 
-### 이렇게 배포했어요
+### 배포와 평가
 
-AWS EC2 GPU 서버 한 대에 화면, API, LLM, DB를 모두 올렸어요. **밖에서는 nginx로만 들어올 수 있고**, LLM도 같은 서버에서 돌려요.
-
-```mermaid
-flowchart LR
-    U["사용자"] --> N
-    subgraph EC2["AWS EC2 GPU 서버"]
-        N["nginx<br/>React 화면"] --> B["FastAPI<br/>LangGraph"]
-        B --> L["vLLM<br/>Qwen3.5-27B"]
-        B --> D[("PostgreSQL<br/>pgvector")]
-    end
-    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
-    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
-    class L llm
-    class D db
-```
-
-### 평가 결과
-
-실제 챗봇 답변 60개에서 근거에 충실한 정도(Faithfulness)가 **0.95**였어요. 측정 방법과 다른 점수는 [평가 결과](https://github.com/Jaeyong-s-HR-Chatbot/RAG#평가-결과)에 있어요.
+- **배포:** AWS EC2 GPU 서버 한 대에서 화면, API, LLM, DB를 모두 돌려요. 밖에서는 nginx로만 들어올 수 있어요.
+- **평가:** 실제 챗봇 답변 60개에서 근거에 충실한 정도(Faithfulness)가 **0.95**였어요. 측정 방법과 다른 점수는 [평가 결과](https://github.com/Jaeyong-s-HR-Chatbot/RAG#평가-결과)에 있어요.
 
 ## 저장소
 
