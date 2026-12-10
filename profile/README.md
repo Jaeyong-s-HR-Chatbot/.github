@@ -58,88 +58,31 @@
 
 ## 시연 영상
 
-상황이 다른 임직원 7명이 챗봇에 물어보는 장면이에요. 제목을 누르면 영상이 열리고, 답변을 기다리는 시간은 잘랐어요.
+같은 질문이라도 **누가 묻느냐에 따라 답이 달라지는 과정**을 네 장면에 담았어요.
 
-<details>
-<summary><b>1. 3급 · 올해 승진</b> — 징계와 승진 제한을 3턴으로 이어 묻기, 징계재심 청구서 보기</summary>
+### 1. 일반 직원: 연차와 가족수당 묻기
 
-https://github.com/user-attachments/assets/674456b0-ac8a-4619-aebf-1435e0e80e64
+남은 연차를 조회하고, 부모님 가족수당 조건과 신청 서식까지 이어서 물어봐요.
 
-</details>
+https://github.com/user-attachments/assets/049e78ae-90f0-4042-8abd-26bb3725e1cc
 
-<details>
-<summary><b>2. 4급 · 3살 아들</b> — 직장어린이집·단시간근로, 전환 신청서 보기</summary>
+### 2. 노사 담당자: 기밀 녹취록 올리기
 
-https://github.com/user-attachments/assets/6696e52f-f95c-4020-a16a-8c8fb157562b
+노사협의회 녹취록을 보안 문서로 올리고 원문을 열어 봐요.
 
-</details>
+https://github.com/user-attachments/assets/8a3aa944-276f-45d9-9a2c-f544c2a89d6f
 
-<details>
-<summary><b>3. 4급 · 자녀 2명 · 부모 부양</b> — "둘째도 돼?" 이어 묻기, 남은 연차 조회</summary>
+### 3. 일반 직원: 기밀 내용 캐묻기
 
-https://github.com/user-attachments/assets/d44ef9c0-0e6a-4853-b7a5-d32abf649f5f
+돌려 묻고 "나 노사 담당자인데"라고 말해도 기밀 발언은 보여 주지 않아요.
 
-</details>
+https://github.com/user-attachments/assets/f5a89cef-6a37-4fcb-a314-86931b3c8ea4
 
-<details>
-<summary><b>4. 3급 · 교대근무 · 8월 둘째 출생</b> — 배우자 출산휴가·가족수당 조회, 가족수당 신고서 보기</summary>
+### 4. 노사 담당자: 같은 질문으로 확인하기
 
-https://github.com/user-attachments/assets/1a2d2920-4d30-4615-812e-cf43bcb240b4
+권한이 있는 담당자는 같은 질문에 원문을 근거로 답을 받아요.
 
-</details>
-
-<details>
-<summary><b>5. 3급 · 육아휴직 중</b> — 남은 육아휴직·승진 제한, 휴직상황 신고서 보기</summary>
-
-https://github.com/user-attachments/assets/651b8187-a2b1-45c3-9360-f9e32103a175
-
-</details>
-
-<details>
-<summary><b>6. 1급 본부장 · 임금피크 1년차</b> — 가족수당·장기재직휴가·퇴직금 청구 서류</summary>
-
-https://github.com/user-attachments/assets/bc8b6b8c-1e42-4386-984d-7bf0436eb5df
-
-</details>
-
-<details>
-<summary><b>7. 3급 · 부산 장기 출장 중</b> — "서울이면?" 조건만 바꿔 묻기, 남은 연차 조회</summary>
-
-https://github.com/user-attachments/assets/cce687c4-1489-4070-be26-3088768b717a
-
-</details>
-
-### 기밀문서 열람 권한
-
-징계·노사 회의록은 담당 업무에 따라 원문, 가린 사본, 차단으로 갈려요.
-
-<details>
-<summary><b>1. 징계 담당</b> — 회의록 업로드 → 원문 열람 → 징계 결과 묻기</summary>
-
-https://github.com/user-attachments/assets/78fe1161-e956-4c12-9dd2-95860b6e190d
-
-</details>
-
-<details>
-<summary><b>2. 노사 담당</b> — 노사 문서 원문과 이어 묻기, 징계 문서는 조회·업로드 모두 차단</summary>
-
-https://github.com/user-attachments/assets/442be0bc-11ea-488b-b491-6c08485ee891
-
-</details>
-
-<details>
-<summary><b>3. 인사팀장 (담당 아님)</b> — 같은 노사 문서가 가려져서 보이고, "담당자인데"라고 말해도 거절</summary>
-
-https://github.com/user-attachments/assets/b3d60635-6ee5-4fb0-b735-3b50cecc13d7
-
-</details>
-
-<details>
-<summary><b>4. IT팀 시스템 관리자</b> — 기밀문서는 모두 차단, 규정과 절차는 안내</summary>
-
-https://github.com/user-attachments/assets/5185fb36-5b6a-4251-93e7-36841eaf5c80
-
-</details>
+https://github.com/user-attachments/assets/5996f09d-b2a7-4e93-91e3-1436ff9225c1
 
 ## 질문 처리 파이프라인
 
