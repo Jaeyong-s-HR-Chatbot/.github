@@ -88,9 +88,17 @@ https://github.com/user-attachments/assets/5996f09d-b2a7-4e93-91e3-1436ff9225c1
 
 ## 어떻게 만들었나요
 
-질문이 들어오면 먼저 **무엇을 봐야 답할 수 있는지** 나눠요. 서버가 규정이나 DB에서 근거를 찾고, LLM은 그 근거로만 답을 써요.
+### 시스템 구성
+
+AWS EC2 GPU 서버 한 대에서 화면, 챗봇 서버, AI 모델, DB를 모두 돌려요. **밖에서는 nginx로만 들어올 수 있어요.**
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/system.svg" alt="시스템 구성도: 사용자가 nginx로 React 화면에 접속하면 FastAPI와 LangGraph 챗봇 서버가 LLM, 규정 검색 모델, 기밀 탐지 모델, PostgreSQL을 사용해 답하는 구조" width="720">
+</p>
 
 ### 질문은 LangGraph로 이렇게 처리해요
+
+질문이 들어오면 먼저 **무엇을 봐야 답할 수 있는지** 나눠요. 서버가 규정이나 DB에서 근거를 찾고, LLM은 그 근거로만 답을 써요.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/langgraph.svg" alt="LangGraph 파이프라인: 앞 대화를 이어받고 의도를 분류해 본인 조회, 규정 검색, 인사팀 집계, 거절·안내, 기밀문서로 나눈 뒤, 찾은 근거로 LLM이 답하고 근거가 부족하면 거절하는 흐름" width="720">
@@ -119,10 +127,9 @@ flowchart TD
 
 원문은 담당자처럼 권한이 있는 사람만 봐요. 자세한 기준은 [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서)에 있어요.
 
-### 배포와 평가
+### 평가 결과
 
-- **배포:** AWS EC2 GPU 서버 한 대에서 화면, API, LLM, DB를 모두 돌려요. 밖에서는 nginx로만 들어올 수 있어요.
-- **평가:** 실제 챗봇 답변 60개에서 근거에 충실한 정도(Faithfulness)가 **0.95**였어요. 측정 방법과 다른 점수는 [평가 결과](https://github.com/Jaeyong-s-HR-Chatbot/RAG#평가-결과)에 있어요.
+실제 챗봇 답변 60개에서 근거에 충실한 정도(Faithfulness)가 **0.95**였어요. 측정 방법과 다른 점수는 [평가 결과](https://github.com/Jaeyong-s-HR-Chatbot/RAG#평가-결과)에 있어요.
 
 ## 저장소
 
