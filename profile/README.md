@@ -115,55 +115,33 @@ flowchart TD
     class F done
 ```
 
-### 기밀문서는 이렇게 지켜요
+### 기밀문서를 올리면 NER과 NLI를 거쳐요
 
-노사·징계 회의록은 같은 문서라도 **누가 묻느냐에 따라 보이는 내용이 달라요.** 그래서 올릴 때 한 번, 물어볼 때 한 번 보호해요.
-
-#### 1. 올릴 때: 원문과 가린 사본을 나눠 저장
+노사·징계 회의록을 올리면 **NER이 개인정보를 가리고, NLI가 회의 발언 중 기밀을 찾아내요.**
 
 ```mermaid
 flowchart TD
-    U["회의록 · 녹취록 PDF"] --> S["조각내기<br/>회의록: 항목별<br/>녹취록: 발언별"]
-    S --> N["개인정보 찾기<br/>NER 모델 + 규칙<br/>이름 · 생년월일 · 사번<br/>건강 · 노조 활동"]
-    S --> I["기밀 발언 찾기<br/>NLI 모델"]
-    N --> M[("가린 사본<br/>검색에 사용")]
-    I --> M
-    S --> O[("원문<br/>권한이 있을 때만 사용")]
+    U["회의록 · 녹취록<br/>PDF 업로드"] --> S["조각내기<br/>항목별 · 발언별"]
+    S --> N["① NER + 규칙<br/>개인정보 가리기<br/>KLUE-RoBERTa"]
+    N --> I["② NLI<br/>기밀 발언 찾기<br/>mDeBERTa"]
+    I -- "기밀 발언" --> H["보안등급 올리기<br/>검토 필요 표시"]
+    I -- "일반 내용" --> M[("가린 사본")]
+    H --> M
+    S -- "그대로" --> O[("원문")]
     classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
     classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
     classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
-    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
     class N,I llm
-    class M,O db
+    class O,M db
+    class H stop
 ```
 
-#### 2. 물어볼 때: 권한을 먼저 확인하고 검색
+| 모델 | 찾는 것 | 찾으면 |
+| --- | --- | --- |
+| **NER + 규칙** | 이름, 사번, 생년월일, 건강·노조 활동 | 가린 사본에서 가려요 |
+| **NLI** | "회사가 받아들일 수 있는 인상률은 3%예요" 같은 기밀 발언 | 가린 사본을 보는 직원의 검색에서 빼요 |
 
-```mermaid
-flowchart TD
-    Q["질문"] --> G{"회의록을 봐야<br/>답할 수 있나?"}
-    G -- "아니요 · 절차나 규정 질문" --> R["일반 규정 검색"]
-    G -- "예" --> A{"로그인 계정의 권한"}
-    A -- "담당자 · 참석 위원" --> F["원문"]
-    A -- "징계 대상자 본인" --> B["정해진 항목만"]
-    A -- "그 밖의 직원<br/>노사 문서" --> M["가린 사본"]
-    A -- "권한 없음" --> X["차단"]
-    F --> S["허용된 조각만 검색"]
-    B --> S
-    M --> S
-    S --> L["로컬 LLM 답변<br/>가린 값은 답변에서 한 번 더 확인"]
-    L --> V["답변 + 권한에 맞는 문서 보기"]
-    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
-    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
-    classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
-    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
-    class G,L llm
-    class F,B,M,S,R db
-    class X stop
-    class V done
-```
-
-볼 수 없는 내용은 LLM에 아예 넘기지 않아요. 돌려 묻거나 담당자라고 우겨도 결과는 같아요.
+원문은 담당자처럼 권한이 있는 사람만 봐요. 자세한 기준은 [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서)에 있어요.
 
 ### 풀어야 했던 문제
 
