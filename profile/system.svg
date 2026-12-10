@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="366" viewBox="0 0 780 366" role="img">
+<title>누리철도 HR 챗봇 시스템 구성도</title>
+<desc>사용자가 nginx로 React 화면에 접속하면 FastAPI와 LangGraph가 LLM, 규정 검색 모델, 기밀 탐지 모델, PostgreSQL을 사용해 답한다. 모두 AWS EC2 GPU 서버 한 대에서 돌아간다.</desc>
+<style>
+text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;fill:#22304a;text-anchor:middle;dominant-baseline:central}
+.t{font-size:15px;font-weight:700}.s{font-size:12px}.e{font-size:13px;font-weight:700;text-anchor:start;fill:#5b6880}
+.plain rect{fill:#f5f7fa;stroke:#8a97ab}.llm rect{fill:#ffc93d;stroke:#b98a00}.db rect{fill:#bfe8fb;stroke:#3f8fb5}
+.plain rect,.llm rect,.db rect{stroke-width:1.5}.l{fill:none;stroke:#5b6880;stroke-width:1.5}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6880"/></marker></defs>
+<rect width="780" height="366" rx="12" fill="#ffffff"/>
+<rect x="140" y="16" width="626" height="334" rx="14" fill="#fbfcfe" stroke="#8a97ab" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="e" x="160" y="40">AWS EC2 GPU 서버</text>
+<path class="l" d="M108 195H158" marker-end="url(#a)"/><path class="l" d="M290 195H328" marker-end="url(#a)"/><path class="l" d="M470 195H496M496 88V298"/>
+<path class="l" d="M496 88H518" marker-end="url(#a)"/>
+<path class="l" d="M496 158H518" marker-end="url(#a)"/>
+<path class="l" d="M496 228H518" marker-end="url(#a)"/>
+<path class="l" d="M496 298H518" marker-end="url(#a)"/>
+<g class="plain"><rect x="14" y="167" width="94" height="56" rx="10"/><text class="t" x="61" y="185">사용자</text><text class="s" x="61" y="207">웹 브라우저</text></g>
+<g class="plain"><rect x="160" y="167" width="130" height="56" rx="10"/><text class="t" x="225" y="185">화면</text><text class="s" x="225" y="207">nginx · React</text></g>
+<g class="plain"><rect x="330" y="167" width="140" height="56" rx="10"/><text class="t" x="400" y="185">챗봇 서버</text><text class="s" x="400" y="207">FastAPI · LangGraph</text></g>
+<g class="llm"><rect x="520" y="60" width="228" height="56" rx="10"/><text class="t" x="634" y="78">LLM</text><text class="s" x="634" y="100">Qwen3.5-27B (vLLM)</text></g>
+<g class="llm"><rect x="520" y="130" width="228" height="56" rx="10"/><text class="t" x="634" y="148">규정 검색 모델</text><text class="s" x="634" y="170">BGE-M3 · bge-reranker-v2-m3</text></g>
+<g class="llm"><rect x="520" y="200" width="228" height="56" rx="10"/><text class="t" x="634" y="218">기밀 탐지 모델</text><text class="s" x="634" y="240">KLUE-RoBERTa · mDeBERTa</text></g>
+<g class="db"><rect x="520" y="270" width="228" height="56" rx="10"/><text class="t" x="634" y="288">DB</text><text class="s" x="634" y="310">PostgreSQL · pgvector</text></g>
+</svg>
