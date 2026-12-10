@@ -145,13 +145,31 @@ flowchart TD
 
 원문은 담당자처럼 권한이 있는 사람만 봐요. 자세한 기준은 [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서)에 있어요.
 
+### 이렇게 배포했어요
+
+AWS EC2 GPU 서버 한 대에 화면, API, LLM, DB를 모두 올렸어요. **밖에서는 nginx로만 들어올 수 있고**, LLM도 같은 서버에서 돌려요.
+
+```mermaid
+flowchart LR
+    U["사용자"] --> N
+    subgraph EC2["AWS EC2 GPU 서버"]
+        N["nginx<br/>React 화면"] --> B["FastAPI<br/>LangGraph"]
+        B --> L["vLLM<br/>Qwen3.5-27B"]
+        B --> D[("PostgreSQL<br/>pgvector")]
+    end
+    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
+    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
+    class L llm
+    class D db
+```
+
 ### 풀어야 했던 문제
 
 | 풀어야 했던 문제 | 이렇게 풀었어요 | 자세히 |
 | --- | --- | --- |
 | **질문마다 봐야 할 곳이 달라요** | 의도를 먼저 나눠 규정 검색, DB 조회, 기밀문서로 보내요 | [질문 처리](https://github.com/Jaeyong-s-HR-Chatbot/backend#질문-처리-흐름) |
 | **규정은 길고 서로 얽혀 있어요** | 조 단위로 찾아 항 단위로 다시 고르고, 연결된 조문도 함께 가져와요 | [규정 검색](https://github.com/Jaeyong-s-HR-Chatbot/RAG#rag-검색) |
-| **LLM은 숫자를 지어낼 수 있어요** | 정해진 도구 62개가 DB에서 값을 가져오고, LLM에는 근거만 넘겨요 | [도구](https://github.com/Jaeyong-s-HR-Chatbot/backend#도구) · [프롬프트](https://github.com/Jaeyong-s-HR-Chatbot/backend#llm에-넘기는-프롬프트) |
+| **LLM은 숫자를 지어낼 수 있어요** | 정해진 도구 63개가 DB에서 값을 가져오고, LLM에는 근거만 넘겨요 | [도구](https://github.com/Jaeyong-s-HR-Chatbot/backend#도구) · [프롬프트](https://github.com/Jaeyong-s-HR-Chatbot/backend#llm에-넘기는-프롬프트) |
 | **기밀문서는 사람마다 볼 수 있는 내용이 달라요** | 권한을 먼저 확인하고, 볼 수 없는 내용은 LLM에 넘기지 않아요 | [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서) |
 | **회사마다 DB 모양이 달라요** | 연결표만 바꾸면 다른 회사 DB도 같은 형식으로 읽어요 | [인사 데이터](https://github.com/Jaeyong-s-HR-Chatbot/DB#인사-데이터) |
 
