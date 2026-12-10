@@ -117,26 +117,48 @@ flowchart TD
 
 ### 기밀문서는 이렇게 지켜요
 
-노사·징계 회의록은 같은 문서라도 **누가 묻느냐에 따라 보이는 내용이 달라요.** 올릴 때 이름과 건강 정보 등을 가린 사본을 따로 만들고, 물어볼 때 권한을 먼저 확인해요.
+노사·징계 회의록은 같은 문서라도 **누가 묻느냐에 따라 보이는 내용이 달라요.** 그래서 올릴 때 한 번, 물어볼 때 한 번 보호해요.
+
+#### 1. 올릴 때: 원문과 가린 사본을 나눠 저장
 
 ```mermaid
 flowchart TD
-    Q["회의 내용 질문"] --> A{"로그인 계정의 권한"}
-    A -- "담당자 · 참석 위원" --> F["원문"]
-    A -- "징계 대상자 본인" --> B["정해진 항목만"]
-    A -- "그 밖의 직원<br/>노사 문서" --> M["가린 사본"]
-    A -- "권한 없음" --> X["차단"]
-    F --> S["허용된 내용만 검색"]
-    B --> S
-    M --> S
-    S --> L["로컬 LLM 답변"]
-    L --> V["답변 + 권한에 맞는 문서"]
+    U["회의록 · 녹취록 PDF"] --> S["조각내기<br/>회의록: 항목별<br/>녹취록: 발언별"]
+    S --> N["개인정보 찾기<br/>NER 모델 + 규칙<br/>이름 · 생년월일 · 사번<br/>건강 · 노조 활동"]
+    S --> I["기밀 발언 찾기<br/>NLI 모델"]
+    N --> M[("가린 사본<br/>검색에 사용")]
+    I --> M
+    S --> O[("원문<br/>권한이 있을 때만 사용")]
     classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
     classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
     classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
     classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
-    class L llm
-    class F,B,M,S db
+    class N,I llm
+    class M,O db
+```
+
+#### 2. 물어볼 때: 권한을 먼저 확인하고 검색
+
+```mermaid
+flowchart TD
+    Q["질문"] --> G{"회의록을 봐야<br/>답할 수 있나?"}
+    G -- "아니요 · 절차나 규정 질문" --> R["일반 규정 검색"]
+    G -- "예" --> A{"로그인 계정의 권한"}
+    A -- "담당자 · 참석 위원" --> F["원문"]
+    A -- "징계 대상자 본인" --> B["정해진 항목만"]
+    A -- "그 밖의 직원<br/>노사 문서" --> M["가린 사본"]
+    A -- "권한 없음" --> X["차단"]
+    F --> S["허용된 조각만 검색"]
+    B --> S
+    M --> S
+    S --> L["로컬 LLM 답변<br/>가린 값은 답변에서 한 번 더 확인"]
+    L --> V["답변 + 권한에 맞는 문서 보기"]
+    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
+    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
+    classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
+    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
+    class G,L llm
+    class F,B,M,S,R db
     class X stop
     class V done
 ```
