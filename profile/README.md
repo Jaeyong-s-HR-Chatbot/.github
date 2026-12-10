@@ -10,7 +10,7 @@
 ![React](https://img.shields.io/badge/React_19-22304a?logo=react&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_+_pgvector-22304a?logo=postgresql&logoColor=white)
 
-[소개](#소개) · [주요 기능](#주요-기능) · [시연 영상](#시연-영상) · [질문 처리](#질문-처리-파이프라인) · [규정 검색](#규정-검색-파이프라인) · [기밀문서](#기밀문서-파이프라인) · [저장소](#저장소) · [팀](#팀)
+[소개](#소개) · [주요 기능](#주요-기능) · [시연 영상](#시연-영상) · [어떻게 만들었나요](#어떻게-만들었나요) · [저장소](#저장소) · [팀](#팀)
 
 </div>
 
@@ -84,9 +84,9 @@ https://github.com/user-attachments/assets/f5a89cef-6a37-4fcb-a314-86931b3c8ea4
 
 https://github.com/user-attachments/assets/5996f09d-b2a7-4e93-91e3-1436ff9225c1
 
-## 질문 처리 파이프라인
+## 어떻게 만들었나요
 
-질문이 들어오면 먼저 **무엇을 봐야 답할 수 있는지** 나눠요. 규정, 내 정보, 인사팀 집계, 기밀문서가 각각 다른 길로 가고, 규정과 내 정보가 모두 필요한 질문은 두 길을 다 거쳐요.
+질문이 들어오면 먼저 **무엇을 봐야 답할 수 있는지** 나눠요. 서버가 규정이나 DB에서 근거를 찾고, LLM은 그 근거로만 답을 써요.
 
 ```mermaid
 flowchart TD
@@ -113,132 +113,42 @@ flowchart TD
     class F done
 ```
 
-괴롭힘이나 성희롱처럼 민감한 고민에는 규정에 근거해 답하고 **상담 창구**를 함께 안내해요.
+| 풀어야 했던 문제 | 이렇게 풀었어요 | 자세히 |
+| --- | --- | --- |
+| **질문마다 봐야 할 곳이 달라요** | 의도를 먼저 나눠 규정 검색, DB 조회, 기밀문서로 보내요 | [질문 처리](https://github.com/Jaeyong-s-HR-Chatbot/backend#질문-처리-흐름) |
+| **규정은 길고 서로 얽혀 있어요** | 조 단위로 찾아 항 단위로 다시 고르고, 연결된 조문도 함께 가져와요 | [규정 검색](https://github.com/Jaeyong-s-HR-Chatbot/RAG#rag-검색) |
+| **LLM은 숫자를 지어낼 수 있어요** | 정해진 도구 62개가 DB에서 값을 가져오고, LLM에는 근거만 넘겨요 | [도구](https://github.com/Jaeyong-s-HR-Chatbot/backend#도구) · [프롬프트](https://github.com/Jaeyong-s-HR-Chatbot/backend#llm에-넘기는-프롬프트) |
+| **기밀문서는 사람마다 볼 수 있는 내용이 달라요** | 권한을 먼저 확인하고, 볼 수 없는 내용은 LLM에 넘기지 않아요 | [기밀문서](https://github.com/Jaeyong-s-HR-Chatbot/backend#기밀문서) |
+| **회사마다 DB 모양이 달라요** | 연결표만 바꾸면 다른 회사 DB도 같은 형식으로 읽어요 | [인사 데이터](https://github.com/Jaeyong-s-HR-Chatbot/DB#인사-데이터) |
 
-<details>
-<summary><b>역할별 LangGraph 구성 보기</b></summary>
-
-<br>
-
-<div align="center">
-<img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/langgraph.svg" alt="역할별 LangGraph 모듈 흐름" width="680">
-</div>
-
-노드별 설명은 [backend의 파이프라인 문서](https://github.com/Jaeyong-s-HR-Chatbot/backend/blob/main/docs/pipeline_graph.md)에 있어요.
-
-</details>
-
-## 규정 검색 파이프라인
-
-규정은 **조 단위로 찾고 항 단위로 다시 골라요.** 처음부터 항으로 쪼개 찾으면 앞뒤 문맥이 끊기고, 조 전체를 쓰면 필요 없는 내용까지 섞이기 때문이에요.
-
-```mermaid
-flowchart TD
-    Q["질문"] --> T["LLM이 규정 용어 추출<br/>일상어 → 규정에 쓰인 말"]
-    T --> B["키워드 검색<br/>BM25 + Kiwi"]
-    Q --> D["의미 검색<br/>BGE-M3"]
-    B --> R["순위 합치기<br/>RRF · 조 단위 후보 40개"]
-    D --> R
-    R --> E["펼치기<br/>항 · 별표 · 준용 · 예외 조문"]
-    E --> K["리랭크<br/>bge-reranker-v2-m3"]
-    K --> S["상위 조문 5개<br/>+ 연결된 조문 1개"]
-    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
-    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
-    classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
-    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
-    class T,K llm
-    class B,D,R,E db
-    class S done
-```
-
-조문은 "제○조를 준용한다"처럼 서로 이어져 있어요. 그래서 마지막 한 자리는 **연결된 조문**에 줬어요.
-
-연결된 조문을 더한 뒤, 조문 두 개가 모두 필요한 질문에서 둘 다 찾은 비율이 0.731에서 **0.838**로 올랐어요.
-
-## 기밀문서 파이프라인
-
-징계·노사 회의록은 같은 문서라도 **누가 보느냐에 따라 보이는 내용이 달라야** 해요. 그래서 일반 규정과 저장소를 나누고, 올릴 때 한 번, 물어볼 때 한 번 보호해요.
-
-### 1. 올릴 때: 원문과 가린 사본을 나눠 저장
-
-```mermaid
-flowchart TD
-    U["회의록 · 녹취록 PDF"] --> S["조각내기<br/>회의록: 항목별<br/>녹취록: 발언별"]
-    S --> N["개인정보 찾기<br/>NER 모델 + 규칙<br/>이름 · 생년월일 · 사번<br/>건강 · 노조 활동"]
-    S --> I["기밀 발언 찾기<br/>NLI 모델"]
-    N --> M[("가린 사본<br/>검색에 사용")]
-    I --> M
-    S --> O[("원문<br/>권한이 있을 때만 사용")]
-    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
-    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
-    classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
-    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
-    class N,I llm
-    class M,O db
-```
-
-- 이름을 가려도 **부서와 직급만으로 누구인지 드러나면** 함께 가려요. 그 부서에 해당 직급이 1~2명뿐일 때예요.
-- 건강 문제나 노조 활동이 담긴 조각은 검색용 사본에서 통째로 가려요.
-- NLI가 기밀로 본 발언은 가린 사본으로 보는 사람의 검색 결과에 나오지 않아요.
-
-### 2. 물어볼 때: 권한을 먼저 확인하고 검색
-
-```mermaid
-flowchart TD
-    Q["질문"] --> G{"회의록을 봐야<br/>답할 수 있나?"}
-    G -- "아니요 · 절차나 규정 질문" --> R["일반 규정 검색"]
-    G -- "예" --> A{"로그인 계정의 권한"}
-    A -- "담당자 · 참석 위원" --> F["원문"]
-    A -- "징계 대상자 본인" --> B["정해진 항목만"]
-    A -- "그 밖의 직원<br/>노사 문서" --> M["가린 사본"]
-    A -- "권한 없음" --> X["차단"]
-    F --> S["허용된 조각만 검색"]
-    B --> S
-    M --> S
-    S --> L["로컬 LLM 답변<br/>가린 값은 답변에서 한 번 더 확인"]
-    L --> V["답변 + 권한에 맞는 문서 보기"]
-    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
-    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
-    classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
-    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
-    class G,L llm
-    class F,B,M,S,R db
-    class X stop
-    class V done
-```
-
-| 누가 | 무엇을 볼 수 있나요 |
-| --- | --- |
-| 업무 담당자 (징계 담당 → 징계 문서, 노사 담당 → 노사 문서) | 원문 |
-| 그 회의에 참석한 위원 | 원문 |
-| 징계 대상자 본인 | 본인 회의록의 안건, 의결사항, 징계내용 등 정해진 항목. 녹취록은 차단 |
-| 그 밖의 직원 | 노사 문서(2등급)는 가린 사본, 징계 문서(4등급)는 차단 |
-| 시스템 관리자 | 차단. 시스템을 관리해도 내용은 볼 수 없어요 |
-
-- 권한 확인이 **검색보다 먼저**라서, 볼 수 없는 조각은 LLM에 아예 들어가지 않아요.
-- 기밀 발언 판정(NLI)을 마치지 못한 녹취록은 **3등급 이상**으로 올려 차단해요. 판단이 어려우면 막는 쪽을 택했어요.
-
-## 기술 스택
-
-| 영역 | 사용 기술 |
-| --- | --- |
-| **LLM** | Qwen3.5 (Ollama / vLLM) |
-| **파이프라인** | LangGraph · LangChain |
-| **규정 검색** | BGE-M3 · BM25 + Kiwi · RRF · bge-reranker-v2-m3 |
-| **기밀문서** | KLUE-RoBERTa NER · mDeBERTa NLI (미세조정) · pdfplumber |
-| **서버 · 화면** | FastAPI · React 19 · TypeScript · Vite |
-| **DB** | PostgreSQL 16 + pgvector |
-| **데이터** | 코레일 공개 규정 32건(ALIO) · 법령 13건(법제처) · 가상 임직원 800명 |
+**평가 결과:** 실제 챗봇 답변 60개에서 근거에 충실한 정도(Faithfulness)가 **0.95**였어요. 측정 방법과 다른 점수는 [평가 결과](https://github.com/Jaeyong-s-HR-Chatbot/RAG#평가-결과)에 있어요.
 
 ## 저장소
 
-| 저장소 | 내용 |
+직원이 **frontend**에서 물으면 **backend**가 **DB**와 로컬 LLM으로 답을 만들고, **RAG**는 그 성능을 재요.
+
+```mermaid
+flowchart LR
+    U["직원 · 인사팀"] --> F["frontend<br/>HR 포털"]
+    F --> B["backend<br/>챗봇 서버"]
+    B --> D[("DB<br/>인사 정보 · 규정")]
+    B --> L["로컬 LLM<br/>Qwen3.5"]
+    R["RAG<br/>골든셋 · 평가"] -. "성능 확인" .-> B
+    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
+    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
+    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
+    class L llm
+    class D db
+    class R done
+```
+
+| 저장소 | 이런 게 궁금할 때 |
 | --- | --- |
-| [**backend**](https://github.com/Jaeyong-s-HR-Chatbot/backend) | 챗봇 서버. 질문 처리, 규정 검색, 기밀문서 |
-| [**frontend**](https://github.com/Jaeyong-s-HR-Chatbot/frontend) | HR 포털 화면과 챗봇 패널 |
-| [**DB**](https://github.com/Jaeyong-s-HR-Chatbot/DB) | 가상 임직원 데이터와 규정·법령 조문 |
-| [**RAG**](https://github.com/Jaeyong-s-HR-Chatbot/RAG) | 골든셋과 평가 스크립트 |
-| [**experiments**](https://github.com/Jaeyong-s-HR-Chatbot/experiments) | 예전 실험 보관 |
+| [**backend**](https://github.com/Jaeyong-s-HR-Chatbot/backend) | 챗봇이 질문을 처리하는 과정, 도구, 기밀문서, 퇴직연금, API |
+| [**frontend**](https://github.com/Jaeyong-s-HR-Chatbot/frontend) | HR 포털 화면과 챗봇 사용 모습 |
+| [**RAG**](https://github.com/Jaeyong-s-HR-Chatbot/RAG) | 규정 검색 방식, 골든셋, 평가 결과 |
+| [**DB**](https://github.com/Jaeyong-s-HR-Chatbot/DB) | 가상 임직원 800명, 규정·법령, 퇴직연금 데이터를 만든 방법 |
+| [**experiments**](https://github.com/Jaeyong-s-HR-Chatbot/experiments) | 지금은 쓰지 않는 예전 실험 |
 
 직접 실행해 보려면 backend의 [RUN_LOCAL.md](https://github.com/Jaeyong-s-HR-Chatbot/backend/blob/main/RUN_LOCAL.md)를 보세요.
 
