@@ -88,6 +88,8 @@ https://github.com/user-attachments/assets/5996f09d-b2a7-4e93-91e3-1436ff9225c1
 
 질문이 들어오면 먼저 **무엇을 봐야 답할 수 있는지** 나눠요. 서버가 규정이나 DB에서 근거를 찾고, LLM은 그 근거로만 답을 써요.
 
+### 질문은 이렇게 처리해요
+
 ```mermaid
 flowchart TD
     Q["질문 + 로그인 역할"] --> M["앞 대화 이어받기<br/>짧은 후속 질문도 이해"]
@@ -112,6 +114,36 @@ flowchart TD
     class X stop
     class F done
 ```
+
+### 기밀문서는 이렇게 지켜요
+
+노사·징계 회의록은 같은 문서라도 **누가 묻느냐에 따라 보이는 내용이 달라요.** 올릴 때 이름과 건강 정보 등을 가린 사본을 따로 만들고, 물어볼 때 권한을 먼저 확인해요.
+
+```mermaid
+flowchart TD
+    Q["회의 내용 질문"] --> A{"로그인 계정의 권한"}
+    A -- "담당자 · 참석 위원" --> F["원문"]
+    A -- "징계 대상자 본인" --> B["정해진 항목만"]
+    A -- "그 밖의 직원<br/>노사 문서" --> M["가린 사본"]
+    A -- "권한 없음" --> X["차단"]
+    F --> S["허용된 내용만 검색"]
+    B --> S
+    M --> S
+    S --> L["로컬 LLM 답변"]
+    L --> V["답변 + 권한에 맞는 문서"]
+    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
+    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
+    classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
+    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
+    class L llm
+    class F,B,M,S db
+    class X stop
+    class V done
+```
+
+볼 수 없는 내용은 LLM에 아예 넘기지 않아요. 돌려 묻거나 담당자라고 우겨도 결과는 같아요.
+
+### 풀어야 했던 문제
 
 | 풀어야 했던 문제 | 이렇게 풀었어요 | 자세히 |
 | --- | --- | --- |
