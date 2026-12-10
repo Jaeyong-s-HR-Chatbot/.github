@@ -93,7 +93,7 @@ https://github.com/user-attachments/assets/5996f09d-b2a7-4e93-91e3-1436ff9225c1
 ### 질문은 LangGraph로 이렇게 처리해요
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/langgraph.svg" alt="LangGraph 파이프라인: 로그인 역할에 따라 임직원·인사팀 의도 분류로 나뉘고, 거절·안내, 본인 조회, 검색·계산, 인사팀 집계, 기밀문서를 거쳐 답변하고 로그를 남기는 흐름" width="680">
+  <img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/langgraph.svg" alt="LangGraph 파이프라인: 앞 대화를 이어받고 의도를 분류해 본인 조회, 규정 검색, 인사팀 집계, 거절·안내, 기밀문서로 나눈 뒤, 찾은 근거로 LLM이 답하고 근거가 부족하면 거절하는 흐름" width="720">
 </p>
 
 ### 기밀문서를 올리면 NER과 NLI를 거쳐요
