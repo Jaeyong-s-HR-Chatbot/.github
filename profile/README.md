@@ -90,32 +90,11 @@ https://github.com/user-attachments/assets/5996f09d-b2a7-4e93-91e3-1436ff9225c1
 
 질문이 들어오면 먼저 **무엇을 봐야 답할 수 있는지** 나눠요. 서버가 규정이나 DB에서 근거를 찾고, LLM은 그 근거로만 답을 써요.
 
-### 질문은 이렇게 처리해요
+### 질문은 LangGraph로 이렇게 처리해요
 
-```mermaid
-flowchart TD
-    Q["질문 + 로그인 역할"] --> M["앞 대화 이어받기<br/>짧은 후속 질문도 이해"]
-    M --> C{"의도 분류<br/>임직원: 규칙 → LLM 보완<br/>인사팀: LLM"}
-    C -- "내 정보 · 집계" --> D["DB 조회<br/>정해진 SQL"]
-    C -- "규정" --> R["규정 검색"]
-    C -- "기밀문서" --> P["기밀문서 파이프라인"]
-    C -- "남의 정보 · 범위 밖" --> X["거절 · 안내"]
-    D -. "규정도 필요하면" .-> R
-    D --> A["로컬 LLM 답변"]
-    R --> A
-    P -- "권한에 맞게" --> F
-    A --> V{"근거가 충분한가?"}
-    V -- "예" --> F["답변 + 근거 조문 + 서식"]
-    V -- "아니요" --> X
-    classDef llm fill:#ffc93d,stroke:#b98a00,color:#22304a
-    classDef db fill:#bfe8fb,stroke:#3f8fb5,color:#22304a
-    classDef stop fill:#f6d5d2,stroke:#b5524a,color:#22304a
-    classDef done fill:#c9efd9,stroke:#2f9e63,color:#22304a
-    class C,A llm
-    class D,R,P db
-    class X stop
-    class F done
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Jaeyong-s-HR-Chatbot/.github/main/profile/langgraph.svg" alt="LangGraph 파이프라인: 로그인 역할에 따라 임직원·인사팀 의도 분류로 나뉘고, 거절·안내, 본인 조회, 검색·계산, 인사팀 집계, 기밀문서를 거쳐 답변하고 로그를 남기는 흐름" width="680">
+</p>
 
 ### 기밀문서를 올리면 NER과 NLI를 거쳐요
 
